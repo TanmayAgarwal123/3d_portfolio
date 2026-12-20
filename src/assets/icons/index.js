@@ -42,6 +42,8 @@ import download from './download.svg'
 import columbia from './columbia_logo.jpg'
 import suryaa from './scpl.png'
 import regeneron from './regeneron.svg'
+import mytam from './mytam.svg'
+import naia from './naia.svg'
 
 export {
     download,
@@ -87,5 +89,7 @@ export {
     soundoff,
     columbia,
     suryaa,
-    regeneron
+    regeneron,
+    mytam,
+    naia
 }

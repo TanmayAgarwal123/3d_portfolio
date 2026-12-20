@@ -39,6 +39,8 @@ import {
   columbia,
   suryaa,
   regeneron,
+  mytam,
+  naia,
 } from "../assets/icons";
 
 export const skillCategories = ["All", "Languages", "AI / ML", "Frontend", "Backend", "Tools", "Soft Skills"];
@@ -93,9 +95,9 @@ export const experiences = [
   // },
 {
     title: "Software Engineer (Founding Team)",
-    company_name: "Stealth Startup, Columbia Build Labs",
-    icon: columbia,
-    iconBg: "#f5f7f9",
+    company_name: "Naia (Columbia Build Lab)",
+    icon: naia,
+    iconBg: "#0b1026",
     date: "Sep 2026 - Dec 2026",
     points: [
       "Contributed to building a WhatsApp AI budgeting coach, live with a pilot cohort, as one of 3 engineers on a 4-person team (TypeScript, Deno, Supabase Postgres, GPT-4o-mini, Twilio); owned the developer-experience track",
@@ -214,7 +216,7 @@ export const socialLinks = [
 
 export const projects = [
   {
-    iconUrl: summiz,
+    iconUrl: mytam,
     theme: "btn-back-blue",
     name: "MyTAM",
     description:
@@ -308,24 +310,54 @@ export const publications = [
   },
 ];
 
-// Product videos shown on /videos.
-// videoUrl accepts a YouTube, Vimeo or Loom link, or a direct .mp4/.webm file.
+// Videos shown on /videos, grouped by `group`.
+// videoUrl accepts a file in public/videos (e.g. "/videos/name.mp4"), a direct
+// .mp4/.webm link, or a YouTube, Vimeo or Loom link.
+// poster is the still shown before play. Set vertical: true for 9:16 videos.
 // Leave videoUrl empty to show a "coming soon" card.
+export const videoGroups = ["Products I've Built", "Product Videos"];
+
 export const videos = [
   {
-    title: "MyTAM",
-    description: "AI networking platform: agentic assistant, contact scoring, and paced outreach.",
-    videoUrl: "",
-    link: "https://mytam.app",
-    linkLabel: "Visit MyTAM",
-    theme: "btn-back-blue",
+    group: "Products I've Built",
+    title: "Naia",
+    description:
+      "A money coach that lives inside WhatsApp: voice notes, payslip uploads, and safe answers. Built at Columbia Build Lab, Fall 2026.",
+    videoUrl: "/videos/naia.mp4",
+    poster: "/videos/naia.jpg",
   },
   {
+    group: "Products I've Built",
+    title: "MyTAM",
+    description:
+      "AI networking platform: an assistant that knows your network, drafts written from your real history, referrals, and a weekly plan.",
+    videoUrl: "/videos/mytam.mp4",
+    poster: "/videos/mytam.jpg",
+    link: "https://mytam.app",
+    linkLabel: "Visit MyTAM",
+  },
+  {
+    group: "Products I've Built",
     title: "CodeScope AI",
     description: "Upload a codebase and get structure, logic flow, and cross-language translation.",
     videoUrl: "",
     link: "https://github.com/TanmayAgarwal123/CodeScope-AI-Williamsburg",
     linkLabel: "View Code",
     theme: "btn-back-orange",
+  },
+  {
+    group: "Product Videos",
+    title: "Comu Action Pro",
+    description: "Unboxing and first look at the Comu Action Pro, made in partnership with Comu.",
+    videoUrl: "/videos/comu-action-pro.mp4",
+    poster: "/videos/comu-action-pro.jpg",
+    vertical: true,
+  },
+  {
+    group: "Product Videos",
+    title: "Sony Headphones",
+    description: "A short product film for Sony headphones.",
+    videoUrl: "/videos/sony-headphones.mp4",
+    poster: "/videos/sony-headphones.jpg",
   },
 ];

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { videos } from '../constants';
+import { videos, videoGroups } from '../constants';
 import { arrow } from '../assets/icons';
 import CTA from '../components/CTA';
 import PageTransition from '../components/PageTransition';
@@ -56,14 +56,16 @@ const VideoPlayer = ({ video }) => {
   }
 
   if (source.type === 'file') {
+    // preload="none": nothing downloads until the visitor presses play.
     return (
       <video
-        className="w-full aspect-video rounded-xl bg-black"
+        className={`rounded-xl bg-black ${video.vertical ? 'aspect-[9/16] w-full max-w-[300px] mx-auto' : 'w-full aspect-video'}`}
         src={source.src}
         poster={poster}
         controls
-        preload="metadata"
+        preload="none"
         playsInline
+        aria-label={`${video.title} video`}
       />
     );
   }
@@ -113,31 +115,43 @@ const Videos = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-x-10 gap-y-14 my-16">
-          {videos.map((video, i) => (
-            <motion.article
-              key={video.title}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1, duration: 0.4 }}
-              className="min-w-0"
-            >
-              <VideoPlayer video={video} />
-              <h2 className="mt-5 text-2xl font-poppins font-semibold dark:text-white">{video.title}</h2>
-              {video.description && (
-                <p className="mt-2 text-slate-500 dark:text-slate-400">{video.description}</p>
-              )}
-              {video.link && (
-                <div className="mt-4 flex items-center gap-2 font-poppins">
-                  <a href={video.link} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-600">
-                    {video.linkLabel || 'Learn More'}
-                  </a>
-                  <img src={arrow} alt="" className="w-4 h-4 object-contain" />
-                </div>
-              )}
-            </motion.article>
-          ))}
-        </div>
+        {videoGroups.map((group) => {
+          const items = videos.filter((video) => video.group === group);
+          if (!items.length) return null;
+
+          return (
+            <div key={group} className="mt-16">
+              <h2 className="subhead-text dark:text-white">{group}</h2>
+              <div className="grid md:grid-cols-2 gap-x-10 gap-y-14 mt-8">
+                {items.map((video, i) => (
+                  <motion.article
+                    key={video.title}
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.1, duration: 0.4 }}
+                    className="min-w-0"
+                  >
+                    <VideoPlayer video={video} />
+                    <h3 className="mt-5 text-2xl font-poppins font-semibold dark:text-white">{video.title}</h3>
+                    {video.description && (
+                      <p className="mt-2 text-slate-500 dark:text-slate-400">{video.description}</p>
+                    )}
+                    {video.link && (
+                      <div className="mt-4 flex items-center gap-2 font-poppins">
+                        <a href={video.link} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-600">
+                          {video.linkLabel || 'Learn More'}
+                        </a>
+                        <img src={arrow} alt="" className="w-4 h-4 object-contain" />
+                      </div>
+                    )}
+                  </motion.article>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+
+        <div className="mb-16" />
 
         <hr className="border-slate-200 dark:border-slate-700" />
         <CTA />
