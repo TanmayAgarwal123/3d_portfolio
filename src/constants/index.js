@@ -41,18 +41,31 @@ import {
   regeneron,
 } from "../assets/icons";
 
-export const skillCategories = ["All", "Languages", "Frontend", "Backend", "Tools", "Soft Skills"];
+export const skillCategories = ["All", "Languages", "AI / ML", "Frontend", "Backend", "Tools", "Soft Skills"];
 
 export const skills = [
   { imageUrl: python, name: "Python", category: "Languages" },
   { imageUrl: c, name: "C++", category: "Languages" },
   { imageUrl: java, name: "Java", category: "Languages" },
   { imageUrl: javascript, name: "JavaScript", category: "Languages" },
+  { imageUrl: typescript, name: "TypeScript", category: "Languages" },
+  // Skills without an icon render their label as text
+  { label: "LLM", name: "LLMs", category: "AI / ML" },
+  { label: "RAG", name: "RAG", category: "AI / ML" },
+  { label: "Agents", name: "Agentic Systems", category: "AI / ML" },
+  { label: "MCP", name: "MCP Protocol", category: "AI / ML" },
+  { label: "PyTorch", name: "PyTorch", category: "AI / ML" },
+  { label: "QLoRA", name: "Transformer Fine-Tuning", category: "AI / ML" },
+  { label: "XGBoost", name: "XGBoost", category: "AI / ML" },
+  { label: "Bedrock", name: "AWS Bedrock", category: "AI / ML" },
   { imageUrl: html, name: "HTML", category: "Frontend" },
   { imageUrl: css, name: "CSS", category: "Frontend" },
   { imageUrl: react, name: "React", category: "Frontend" },
   { imageUrl: tailwindcss, name: "Tailwind CSS", category: "Frontend" },
   { imageUrl: express, name: "Express", category: "Backend" },
+  { imageUrl: nodejs, name: "Node.js", category: "Backend" },
+  { imageUrl: mongodb, name: "MongoDB", category: "Backend" },
+  { label: "FastAPI", name: "FastAPI", category: "Backend" },
   { imageUrl: django, name: "Django", category: "Backend" },
   { imageUrl: numpy, name: "Numpy", category: "Backend" },
   { imageUrl: github, name: "GitHub", category: "Tools" },
@@ -79,7 +92,19 @@ export const experiences = [
   //     ],
   // },
 {
-    title: "SDE Intern",
+    title: "Software Engineer (Founding Team)",
+    company_name: "Stealth Startup, Columbia Build Labs",
+    icon: columbia,
+    iconBg: "#f5f7f9",
+    date: "Sep 2026 - Dec 2026",
+    points: [
+      "Contributed to building a WhatsApp AI budgeting coach, live with a pilot cohort, as one of 3 engineers on a 4-person team (TypeScript, Deno, Supabase Postgres, GPT-4o-mini, Twilio); owned the developer-experience track",
+      "Merged 17 PRs in 10 weeks into a 46K-line codebase with about 3,800 tests: a security fix, 5 CI automation workflows, bonus-income detection, and a reversed debt rule pinned by a regression test",
+      "Closed a safety gap so a crisis message sent as a new user's first text returns the 988 crisis-line reply, with tests proving a failed database save still delivers the reply and raises an alert",
+    ],
+  },
+  {
+    title: "AI Intern",
     company_name: "Regeneron Pharmaceuticals",
     icon: regeneron,
     iconBg: "#f5f7f9",
@@ -91,25 +116,26 @@ export const experiences = [
   },
   {
     title: "LLM Research Assistant",
-    company_name: "Columbia University",
+    company_name: "Columbia University (CRIS Labs)",
     icon: columbia,
     iconBg: "#f5f7f9",
     date: "Sep 2025 - May 2026",
     points: [
-      "Joined a team whose work has produced over 8,000 citations across top journals, including three ’gold standard’ papers in processfault diagnosis and safety, and led projects advancing the most-cited AI paper in chemical engineering in the last 20 years.",
-      "Supported cross-disciplinary research in adaptive systems and AI, working in a lab awarded multiple NSF/doctoral fellowships,recognized by premier engineering societies, and led by faculty newly elected to the National Academy of Engineering in 2025",
+      "Developed production AI pipelines and dynamically loadable MCP skill modules for industrial fault-detection systems, using FastAPI and CI/CD to deploy LLM-powered components across three active engineering workflows",
+      "Designed and delivered LLM components for adaptive fault detection with FastAPI, MongoDB, and OAuth 2.0, expanding the codebase to support over 8K citations in leading engineering journals",
+      "Collaborated within an NSF-funded lab led by a National Academy of Engineering member, shipping tested Python code on a weekly cadence",
     ],
   },
   {
-    title: "Data Analyst",
+    title: "AI / Data Analyst",
     company_name: "Suryaa Chamball Power Limited",
     icon: suryaa,
     iconBg: "#1f8cc0",
     date: "Jan 2025 - Aug 2025",
     points: [
-      "Engineered a data analysis framework, reducing manual processing time by 40% and improving data accuracy by 25%",
-      "Trained ML algorithms using Python and SQL to build predictive models for power loss estimation, increasing accuracy by 15%",
-      "Architected real-time Power BI dashboards, enabling stakeholders to identify anomalies and make data-driven decisions.",
+      "Developed end-to-end predictive ML models (Python, scikit-learn, XGBoost) for real-time power loss estimation across 13+ sensor stations, lifting forecast accuracy by 18% over baseline",
+      "Engineered an automated ETL pipeline eliminating 15+ hours of weekly manual work, cutting processing time by 45% and raising data accuracy by 22% for downstream model training",
+      "Deployed real-time Power BI dashboards integrating 5 live sensor streams, enabling proactive anomaly detection and slashing estimated stakeholder response time by 57%",
     ],
   },
   {
@@ -188,13 +214,23 @@ export const socialLinks = [
 
 export const projects = [
   {
+    iconUrl: summiz,
+    theme: "btn-back-blue",
+    name: "MyTAM",
+    description:
+      "A full-stack AI networking platform unifying 4 prior apps into 1 codebase with 3 build targets. A 23-tool agentic assistant and 7 LLM workflows run over 37,000+ LinkedIn connections and 24,000+ messages, auto-scoring contacts 0-100 and scheduling outreach. Includes self-serve onboarding, Stripe subscriptions, and a 14-point security audit.",
+    techStack: ["React", "TypeScript", "Supabase", "Claude", "Stripe"],
+    link: "https://mytam.app",
+  },
+  {
     iconUrl: data,
     theme: "btn-back-orange",
     name: "CodeScope AI",
     description:
-      "Developed an AI-driven platform that interprets and instantly graphifies multi-language codebases with >90% accuracy. Reduced code-comprehension time by 60% and boosted developer onboarding efficiency by 40%.",
-    techStack: ["AWS Bedrock", "Python", "React", "LLM"],
-    link: "https://github.com/TanmayAgarwal123",
+      "A full-stack AI platform (Amazon x Columbia) that auto-interprets and visualizes multi-language codebases at >90% structural accuracy, cutting code-comprehension time by 60% and average dev onboarding from 5 days to under 2. AWS Bedrock LLMs power cross-language translation across 40+ languages and a real-time Q&A layer.",
+    techStack: ["AWS Bedrock", "Python", "Streamlit", "LLM"],
+    link: "https://github.com/TanmayAgarwal123/CodeScope-AI-Williamsburg",
+    linkLabel: "View Code",
   },
   {
     iconUrl: web,
@@ -227,9 +263,9 @@ export const projects = [
     theme: "btn-back-pink",
     name: "SNAPGRAM",
     description:
-      "Built a complete clone of Instagram, allowing users to share photos and connect with friends in a familiar social media environment.",
-    techStack: ["React", "Appwrite", "React Query", "TypeScript"],
-    link: "https://snapgram101.vercel.app/",
+      "A full-stack social platform with 8+ core features (posts, image uploads, likes, saves, profiles, explore, search, infinite scroll). TanStack Query caching and optimistic updates cut redundant API calls by 23% and keep like/save responses under 100 ms, with a 90+ Lighthouse performance score.",
+    techStack: ["React", "TypeScript", "Appwrite", "TanStack Query", "Tailwind"],
+    link: "https://snapgram101.netlify.app",
   },
   {
     iconUrl: pricewise,
@@ -239,6 +275,7 @@ export const projects = [
       "Used real-time GPS data in a bus tracking project to streamline routes and cut fuel, leading to cost savings.",
     techStack: ["React", "GPS API", "Node.js", "Maps"],
     link: "https://github.com/TanmayAgarwal123/EnRoute",
+    linkLabel: "View Code",
   },
 ];
 
@@ -247,4 +284,48 @@ export const stats = [
   { label: "Languages Supported", value: 13, suffix: "+" },
   { label: "Work Experiences", value: 6, suffix: "+" },
   { label: "Code Accuracy", value: 95, suffix: "%" },
+];
+
+export const publications = [
+  {
+    title: "Beyond Static Leaderboards: Predictive Validity for the Evaluation of LLM Agents",
+    venue: "arXiv",
+    date: "Jun 2026",
+    link: "https://arxiv.org/abs/2606.19704",
+  },
+  {
+    title: "Internalizing Tool Knowledge in Small Language Models via QLoRA Fine-Tuning",
+    venue: "arXiv",
+    date: "May 2026",
+    link: "https://arxiv.org/abs/2605.17774",
+  },
+  {
+    title:
+      "Designing Energy-Aware Scheduling and Task Allocation Algorithms for Online Reinforcement Learning Applications in Cloud Environments",
+    venue: "IEEE",
+    date: "Dec 2024",
+    link: "https://ieeexplore.ieee.org/document/10803910",
+  },
+];
+
+// Product videos shown on /videos.
+// videoUrl accepts a YouTube, Vimeo or Loom link, or a direct .mp4/.webm file.
+// Leave videoUrl empty to show a "coming soon" card.
+export const videos = [
+  {
+    title: "MyTAM",
+    description: "AI networking platform: agentic assistant, contact scoring, and paced outreach.",
+    videoUrl: "",
+    link: "https://mytam.app",
+    linkLabel: "Visit MyTAM",
+    theme: "btn-back-blue",
+  },
+  {
+    title: "CodeScope AI",
+    description: "Upload a codebase and get structure, logic flow, and cross-language translation.",
+    videoUrl: "",
+    link: "https://github.com/TanmayAgarwal123/CodeScope-AI-Williamsburg",
+    linkLabel: "View Code",
+    theme: "btn-back-orange",
+  },
 ];

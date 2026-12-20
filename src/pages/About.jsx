@@ -1,7 +1,7 @@
 import { VerticalTimeline, VerticalTimelineElement } from 'react-vertical-timeline-component';
 import 'react-vertical-timeline-component/style.min.css';
 import React, { useState } from 'react';
-import { skills, experiences, stats } from '../constants';
+import { skills, experiences, stats, publications } from '../constants';
 import CTA from '../components/CTA';
 import PageTransition from '../components/PageTransition';
 import SkillsFilter from '../components/SkillsFilter';
@@ -102,6 +102,28 @@ const About = () => {
               ))}
             </VerticalTimeline>
           </div>
+        </div>
+
+        {/* Publications */}
+        <div className="py-10">
+          <h3 className="subhead-text dark:text-white">Publications</h3>
+          <ul className="mt-8 flex flex-col gap-4">
+            {publications.map((pub) => (
+              <li key={pub.link}>
+                <a
+                  href={pub.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block p-4 rounded-xl bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition-shadow border border-slate-100 dark:border-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                >
+                  <p className="font-semibold text-blue-600 dark:text-blue-400">{pub.title}</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                    {pub.venue} · {pub.date}
+                  </p>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* GitHub */}
