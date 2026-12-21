@@ -11,16 +11,69 @@
 
 import { a } from "@react-spring/three";
 import { useEffect, useRef } from "react";
-import { useGLTF } from "@react-three/drei";
+import { Html, useGLTF } from "@react-three/drei";
+import { Vector3 } from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 
+import "./draco";
 import islandScene from "../assets/3d/island.glb?url";
+
+// Clickable markers that sit on the island and jump straight to a page.
+// Positions are in the island's own coordinates, so they turn with it.
+const landmarks = [
+  { label: "About", to: "/about", position: [8, 8, -1.5] },
+  { label: "Projects", to: "/projects", position: [2, 12, -20] },
+  { label: "Videos", to: "/videos", position: [0, 11, 14] },
+  { label: "Contact", to: "/contact", position: [2, 4, 44] },
+];
+
+const worldPosition = new Vector3();
+const centerPosition = new Vector3();
+
+const Landmark = ({ label, position, onSelect }) => {
+  const anchorRef = useRef();
+  const buttonRef = useRef();
+
+  // Hide a marker while its landmark is on the far side of the island.
+  useFrame(() => {
+    if (!anchorRef.current || !buttonRef.current) return;
+    anchorRef.current.getWorldPosition(worldPosition);
+    const parent = anchorRef.current.parent;
+    if (!parent) return;
+    parent.getWorldPosition(centerPosition);
+    // Landmarks near the middle get hidden by the house sooner than ones on the rim.
+    const reach = Math.hypot(position[0], position[2]) * 0.7;
+    const visible = worldPosition.z > centerPosition.z - reach;
+    buttonRef.current.style.opacity = visible ? 1 : 0;
+    buttonRef.current.style.visibility = visible ? "visible" : "hidden";
+  });
+
+  return (
+    <group ref={anchorRef} position={position}>
+      <Html center zIndexRange={[5, 0]}>
+        <button
+          ref={buttonRef}
+          type="button"
+          onClick={onSelect}
+          onPointerDown={(event) => event.stopPropagation()}
+          className="landmark"
+          aria-label={`Go to ${label}`}
+        >
+          <span className="landmark-dot" aria-hidden="true" />
+          <span className="landmark-label">{label}</span>
+        </button>
+      </Html>
+    </group>
+  );
+};
 
 const Island = ({
   isRotating,
   setIsRotating,
   setCurrentStage,
   currentFocusPoint,
+  onNavigate,
+  isDark,
   ...props
 }) => {
   const islandRef = useRef();
@@ -94,21 +147,16 @@ const Island = ({
       const normalizedRotation =
         ((rotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
 
-      switch (true) {
-        case normalizedRotation >= 5.4 && normalizedRotation <= 5.9:
-          setCurrentStage(4);
-          break;
-        case normalizedRotation >= 0.7 && normalizedRotation <= 1.4:
-          setCurrentStage(3);
-          break;
-        case normalizedRotation >= 2.2 && normalizedRotation <= 2.9:
-          setCurrentStage(2);
-          break;
-        case normalizedRotation >= 4.0 && normalizedRotation <= 5.0:
-          setCurrentStage(1);
-          break;
-        default:
-          setCurrentStage(null);
+      // Each stage owns a continuous slice of the turn, so there is always
+      // a card on screen wherever the island stops.
+      if (normalizedRotation >= 0.2 && normalizedRotation < 1.8) {
+        setCurrentStage(3);
+      } else if (normalizedRotation >= 1.8 && normalizedRotation < 3.4) {
+        setCurrentStage(2);
+      } else if (normalizedRotation >= 3.4 && normalizedRotation < 5.2) {
+        setCurrentStage(1);
+      } else {
+        setCurrentStage(4);
       }
     }
   });
@@ -135,6 +183,17 @@ const Island = ({
 
   return (
     <a.group ref={islandRef} {...props}>
+      {onNavigate &&
+        landmarks.map((landmark) => (
+          <Landmark key={landmark.to} {...landmark} onSelect={() => onNavigate(landmark.to)} />
+        ))}
+      {isDark && (
+        <>
+          <pointLight position={[0, 6, 12]} color="#ffb347" intensity={900} distance={45} />
+          <pointLight position={[16, 5, 8]} color="#ffc266" intensity={500} distance={30} />
+          <pointLight position={[-14, 5, 10]} color="#ffc266" intensity={500} distance={30} />
+        </>
+      )}
       <mesh
         geometry={nodes.polySurface944_tree_body_0.geometry}
         material={materials.PaletteMaterial001}

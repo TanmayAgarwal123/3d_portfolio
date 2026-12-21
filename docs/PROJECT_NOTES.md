@@ -219,3 +219,27 @@ None yet. An "Ask my portfolio" assistant is **deferred** (decision #30). The pr
 - **Service-role key:** a server-only secret with admin access.
 - **CORS:** browser rules on which origins may call an API.
 - **Deploy preview:** a temporary Netlify URL for a branch or pull request.
+
+## Update: December 2026 round (branch `portfolio-v2`)
+
+**Fixes**
+- The Draco 3D decoder is now served from the site itself (`public/draco/`, wired up in `src/models/draco.js`) instead of being fetched from Google at load time.
+- `darkMode: 'class'` in `tailwind.config.js`, so the theme toggle controls dark mode (the site still opens in light mode).
+- Island stages now cover the whole turn (`src/models/Island.jsx`), so a card is always on screen.
+- `public/_redirects` makes refreshes on `/about`, `/videos` etc. work on Netlify.
+- Pages are loaded on demand (`React.lazy` in `src/App.jsx`); the first-load script went from about 1.5 MB to about 370 kB.
+- `.eslintrc.cjs` and a GitHub Actions check (`.github/workflows/ci.yml`) that runs lint and build.
+
+**New features**
+- Intro card with a still of the island while the 3D scene loads (`IntroCard` in `src/pages/Home.jsx`, image `public/island-still.jpg`).
+- Link preview image `public/og-image.jpg` (1200x630) and a title per page (`src/components/RouteMeta.jsx`).
+- Sticky Resume / Projects / Email bar (`src/components/StickyBar.jsx`).
+- Clickable landmarks on the island (`landmarks` in `src/models/Island.jsx`).
+- Day and night island that follows the theme toggle (`src/hooks/useTheme.js`, `Sky.jsx`, lights in `Home.jsx`).
+- Case-study page per project at `/projects/<slug>` (`src/pages/ProjectDetail.jsx`; text lives in `projects` in `src/constants/index.js`).
+- Video filter chips and silent hover previews (`src/components/VideoPlayer.jsx`, `src/pages/Videos.jsx`).
+- "Now" line on the home page (`nowStatus` in `src/constants/index.js`).
+- Publication cards with a one-line summary and a "Read paper" button.
+- Keyboard and screen-reader support for the island (focusable canvas with a label, arrow keys, real buttons for markers and sound).
+
+**Still waiting on account access:** moving `.env` out of the repo and hardening the contact email function (needs Netlify environment variables and the Supabase project).

@@ -107,19 +107,26 @@ const About = () => {
         {/* Publications */}
         <div className="py-10">
           <h3 className="subhead-text dark:text-white">Publications</h3>
-          <ul className="mt-8 flex flex-col gap-4">
+          <ul className="mt-8 grid md:grid-cols-3 gap-5">
             {publications.map((pub) => (
-              <li key={pub.link}>
+              <li
+                key={pub.link}
+                className="flex flex-col p-5 rounded-xl bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition-shadow border border-slate-100 dark:border-slate-700"
+              >
+                <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                  {pub.venue} · {pub.date}
+                </p>
+                <p className="mt-2 font-poppins font-semibold text-black-500 dark:text-white">{pub.title}</p>
+                {pub.summary && <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{pub.summary}</p>}
                 <a
                   href={pub.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block p-4 rounded-xl bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition-shadow border border-slate-100 dark:border-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  aria-label={`Read paper: ${pub.title}`}
+                  className="mt-auto pt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
                 >
-                  <p className="font-semibold text-blue-600 dark:text-blue-400">{pub.title}</p>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                    {pub.venue} · {pub.date}
-                  </p>
+                  Read paper
+                  <span aria-hidden="true">→</span>
                 </a>
               </li>
             ))}

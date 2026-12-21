@@ -219,6 +219,16 @@ export const projects = [
     iconUrl: mytam,
     theme: "btn-back-blue",
     name: "MyTAM",
+    slug: "mytam",
+    videoTitle: "MyTAM",
+    problem:
+      "A professional network quickly grows to thousands of connections and messages, and it becomes hard to know who to reach out to next, or what to say.",
+    highlights: [
+      "Unified 4 earlier apps into 1 codebase with 3 build targets.",
+      "A 23-tool agentic assistant and 7 LLM workflows over 37,000+ LinkedIn connections and 24,000+ messages.",
+      "Contacts are auto-scored 0-100 and outreach is scheduled for you.",
+      "Self-serve onboarding, Stripe subscriptions, and a 14-point security audit.",
+    ],
     description:
       "A full-stack AI networking platform unifying 4 prior apps into 1 codebase with 3 build targets. A 23-tool agentic assistant and 7 LLM workflows run over 37,000+ LinkedIn connections and 24,000+ messages, auto-scoring contacts 0-100 and scheduling outreach. Includes self-serve onboarding, Stripe subscriptions, and a 14-point security audit.",
     techStack: ["React", "TypeScript", "Supabase", "Claude", "Stripe"],
@@ -228,6 +238,16 @@ export const projects = [
     iconUrl: data,
     theme: "btn-back-orange",
     name: "CodeScope AI",
+    slug: "codescope-ai",
+    videoTitle: "CodeScope AI",
+    problem:
+      "Reading an unfamiliar codebase is slow, and new developers can spend days just getting oriented before they write a line.",
+    highlights: [
+      "Upload a file and see its language, libraries, size and every function, without running it.",
+      "The structure is drawn as a tree, at >90% structural accuracy across multi-language codebases.",
+      "AWS Bedrock LLMs translate code across 40+ languages and power a real-time Q&A layer.",
+      "Cut code-comprehension time by 60% and average dev onboarding from 5 days to under 2.",
+    ],
     description:
       "A full-stack AI platform (Amazon x Columbia) that auto-interprets and visualizes multi-language codebases at >90% structural accuracy, cutting code-comprehension time by 60% and average dev onboarding from 5 days to under 2. AWS Bedrock LLMs power cross-language translation across 40+ languages and a real-time Q&A layer.",
     techStack: ["AWS Bedrock", "Python", "Streamlit", "LLM"],
@@ -238,6 +258,15 @@ export const projects = [
     iconUrl: web,
     theme: "btn-back-yellow",
     name: "3D Portfolio",
+    slug: "3d-portfolio",
+    problem:
+      "Most portfolios look the same. I wanted one that people remember and enjoy exploring, and that still gets them to my work in one click.",
+    highlights: [
+      "An interactive 3D island you can drag or turn with the arrow keys, built with Three.js and React Three Fiber.",
+      "Clickable landmarks on the island jump straight to each page.",
+      "A day and night scene that follows the light and dark theme.",
+      "Page transitions with Framer Motion and a working contact form.",
+    ],
     description:
       "A captivating 3D portfolio with interactive island exploration, built with Three.js and React Three Fiber.",
     techStack: ["React", "Three.js", "Tailwind", "Framer Motion"],
@@ -247,6 +276,14 @@ export const projects = [
     iconUrl: estate,
     theme: "btn-back-black",
     name: "FigPro",
+    slug: "figpro",
+    problem:
+      "Design tools only work for teams when several people can edit the same canvas at the same time.",
+    highlights: [
+      "A working Figma-style design canvas built on Fabric.js.",
+      "Real-time collaboration between users, powered by Liveblocks.",
+      "Built with Next.js and TypeScript.",
+    ],
     description: "Developed a web application, working clone of Figma with real-time collaboration features.",
     techStack: ["Next.js", "TypeScript", "Liveblocks", "Fabric.js"],
     link: "https://figpro101.vercel.app/",
@@ -255,6 +292,14 @@ export const projects = [
     iconUrl: threads,
     theme: "btn-back-green",
     name: "Full Stack Threads Clone",
+    slug: "threads-clone",
+    problem:
+      "I wanted to understand how a modern discussion platform works end to end, from sign-in to threaded replies.",
+    highlights: [
+      "Users can post and reply in threaded conversations.",
+      "Sign-in handled by Clerk, with data stored in MongoDB.",
+      "Built with Next.js and styled with Tailwind.",
+    ],
     description:
       'Created a full-stack replica of the popular discussion platform "Threads," enabling users to post and engage in threaded conversations.',
     techStack: ["Next.js", "MongoDB", "Clerk", "Tailwind"],
@@ -264,6 +309,15 @@ export const projects = [
     iconUrl: snapgram,
     theme: "btn-back-pink",
     name: "SNAPGRAM",
+    slug: "snapgram",
+    problem:
+      "Social feeds feel slow when every like, save and scroll waits on the server.",
+    highlights: [
+      "8+ core features: posts, image uploads, likes, saves, profiles, explore, search and infinite scroll.",
+      "TanStack Query caching and optimistic updates cut redundant API calls by 23%.",
+      "Like and save responses stay under 100 ms.",
+      "A 90+ Lighthouse performance score.",
+    ],
     description:
       "A full-stack social platform with 8+ core features (posts, image uploads, likes, saves, profiles, explore, search, infinite scroll). TanStack Query caching and optimistic updates cut redundant API calls by 23% and keep like/save responses under 100 ms, with a 90+ Lighthouse performance score.",
     techStack: ["React", "TypeScript", "Appwrite", "TanStack Query", "Tailwind"],
@@ -273,6 +327,13 @@ export const projects = [
     iconUrl: pricewise,
     theme: "btn-back-red",
     name: "EnRoute - Shuttle Tracking",
+    slug: "enroute",
+    problem:
+      "Riders cannot see where their shuttle is, and fixed routes waste fuel.",
+    highlights: [
+      "Tracks buses in real time using live GPS data.",
+      "Uses that data to streamline routes and cut fuel use, leading to cost savings.",
+    ],
     description:
       "Used real-time GPS data in a bus tracking project to streamline routes and cut fuel, leading to cost savings.",
     techStack: ["React", "GPS API", "Node.js", "Maps"],
@@ -288,17 +349,26 @@ export const stats = [
   { label: "Code Accuracy", value: 95, suffix: "%" },
 ];
 
+// The small "Now" line on the home page. Edit the text here any time.
+export const nowStatus = {
+  text: "Building Naia at Columbia Build Lab",
+  link: "/about",
+  linkLabel: "Latest paper: LLM agent evaluation",
+};
+
 export const publications = [
   {
     title: "Beyond Static Leaderboards: Predictive Validity for the Evaluation of LLM Agents",
     venue: "arXiv",
     date: "Jun 2026",
+    summary: "Looks at whether benchmark scores really predict how LLM agents perform, beyond static leaderboards.",
     link: "https://arxiv.org/abs/2606.19704",
   },
   {
     title: "Internalizing Tool Knowledge in Small Language Models via QLoRA Fine-Tuning",
     venue: "arXiv",
     date: "May 2026",
+    summary: "Uses QLoRA fine-tuning to teach small language models how to use tools.",
     link: "https://arxiv.org/abs/2605.17774",
   },
   {
@@ -306,6 +376,7 @@ export const publications = [
       "Designing Energy-Aware Scheduling and Task Allocation Algorithms for Online Reinforcement Learning Applications in Cloud Environments",
     venue: "IEEE",
     date: "Dec 2024",
+    summary: "Energy-aware scheduling and task-allocation algorithms for online reinforcement learning workloads in the cloud.",
     link: "https://ieeexplore.ieee.org/document/10803910",
   },
 ];

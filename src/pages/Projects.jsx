@@ -59,11 +59,18 @@ const Projects = () => {
                   </div>
                 )}
 
-                <div className="mt-5 flex items-center gap-2 font-poppins">
-                  <Link to={project.link} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-600">
-                    {project.linkLabel || 'Live Link'}
-                  </Link>
-                  <img src={arrow} alt="arrow" className="w-4 h-4 object-contain" />
+                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-poppins">
+                  {project.slug && (
+                    <Link to={`/projects/${project.slug}`} className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                      Case Study
+                    </Link>
+                  )}
+                  <span className="flex items-center gap-2">
+                    <Link to={project.link} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-600 dark:text-blue-400">
+                      {project.linkLabel || 'Live Link'}
+                    </Link>
+                    <img src={arrow} alt="" className="w-4 h-4 object-contain" />
+                  </span>
                 </div>
               </div>
             </motion.div>
