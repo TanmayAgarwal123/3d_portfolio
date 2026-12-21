@@ -6,3 +6,8 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# TEMPORARY diagnostic: keep the preview build's log as a file so the failing
+# step can be read. Remove once the preview builds again.
+[context.deploy-preview]
+  command = "(node -v; npm -v; npm run build) > build.log 2>&1; echo \"exit code: $?\" >> build.log; mkdir -p dist; cp build.log dist/build-log.txt; exit 0"
