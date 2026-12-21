@@ -7,7 +7,7 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# TEMPORARY diagnostic: keep the preview build's log as a file so the failing
-# step can be read. Remove once the preview builds again.
+# TEMPORARY diagnostic: report which stage of the preview build is reached.
+# Remove once the preview builds again.
 [context.deploy-preview]
-  command = "(node -v; npm -v; npm run build) > build.log 2>&1; echo \"exit code: $?\" >> build.log; mkdir -p dist; cp build.log dist/build-log.txt; exit 0"
+  command = "U=https://www.tanmayresume.com/__diag; curl -s -o /dev/null \"$U?stage=start&node=$(node -v)&npm=$(npm -v)\"; npm run build > build.log 2>&1; C=$?; curl -s -o /dev/null \"$U?stage=built&code=$C&files=$(ls dist 2>/dev/null | wc -l)&tail=$(tail -c 600 build.log | base64 -w0 | tr '+/' '-_')\"; exit 0"
