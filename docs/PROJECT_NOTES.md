@@ -238,7 +238,6 @@ None yet. An "Ask my portfolio" assistant is **deferred** (decision #30). The pr
 - Day and night island that follows the theme toggle (`src/hooks/useTheme.js`, `Sky.jsx`, lights in `Home.jsx`).
 - Case-study page per project at `/projects/<slug>` (`src/pages/ProjectDetail.jsx`; text lives in `projects` in `src/constants/index.js`).
 - Video filter chips and silent hover previews (`src/components/VideoPlayer.jsx`, `src/pages/Videos.jsx`).
-- "Now" line on the home page (`nowStatus` in `src/constants/index.js`).
 - Publication cards with a one-line summary and a "Read paper" button.
 - Keyboard and screen-reader support for the island (focusable canvas with a label, arrow keys, real buttons for markers and sound).
 
