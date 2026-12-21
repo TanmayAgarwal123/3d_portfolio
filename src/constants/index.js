@@ -39,20 +39,35 @@ import {
   columbia,
   suryaa,
   regeneron,
+  mytam,
+  naia,
 } from "../assets/icons";
 
-export const skillCategories = ["All", "Languages", "Frontend", "Backend", "Tools", "Soft Skills"];
+export const skillCategories = ["All", "Languages", "AI / ML", "Frontend", "Backend", "Tools", "Soft Skills"];
 
 export const skills = [
   { imageUrl: python, name: "Python", category: "Languages" },
   { imageUrl: c, name: "C++", category: "Languages" },
   { imageUrl: java, name: "Java", category: "Languages" },
   { imageUrl: javascript, name: "JavaScript", category: "Languages" },
+  { imageUrl: typescript, name: "TypeScript", category: "Languages" },
+  // Skills without an icon render their label as text
+  { label: "LLM", name: "LLMs", category: "AI / ML" },
+  { label: "RAG", name: "RAG", category: "AI / ML" },
+  { label: "Agents", name: "Agentic Systems", category: "AI / ML" },
+  { label: "MCP", name: "MCP Protocol", category: "AI / ML" },
+  { label: "PyTorch", name: "PyTorch", category: "AI / ML" },
+  { label: "QLoRA", name: "Transformer Fine-Tuning", category: "AI / ML" },
+  { label: "XGBoost", name: "XGBoost", category: "AI / ML" },
+  { label: "Bedrock", name: "AWS Bedrock", category: "AI / ML" },
   { imageUrl: html, name: "HTML", category: "Frontend" },
   { imageUrl: css, name: "CSS", category: "Frontend" },
   { imageUrl: react, name: "React", category: "Frontend" },
   { imageUrl: tailwindcss, name: "Tailwind CSS", category: "Frontend" },
   { imageUrl: express, name: "Express", category: "Backend" },
+  { imageUrl: nodejs, name: "Node.js", category: "Backend" },
+  { imageUrl: mongodb, name: "MongoDB", category: "Backend" },
+  { label: "FastAPI", name: "FastAPI", category: "Backend" },
   { imageUrl: django, name: "Django", category: "Backend" },
   { imageUrl: numpy, name: "Numpy", category: "Backend" },
   { imageUrl: github, name: "GitHub", category: "Tools" },
@@ -79,7 +94,19 @@ export const experiences = [
   //     ],
   // },
 {
-    title: "SDE Intern",
+    title: "Software Engineer (Founding Team)",
+    company_name: "Naia (Columbia Build Lab)",
+    icon: naia,
+    iconBg: "#0b1026",
+    date: "Sep 2026 - Dec 2026",
+    points: [
+      "Contributed to building a WhatsApp AI budgeting coach, live with a pilot cohort, as one of 3 engineers on a 4-person team (TypeScript, Deno, Supabase Postgres, GPT-4o-mini, Twilio); owned the developer-experience track",
+      "Merged 17 PRs in 10 weeks into a 46K-line codebase with about 3,800 tests: a security fix, 5 CI automation workflows, bonus-income detection, and a reversed debt rule pinned by a regression test",
+      "Closed a safety gap so a crisis message sent as a new user's first text returns the 988 crisis-line reply, with tests proving a failed database save still delivers the reply and raises an alert",
+    ],
+  },
+  {
+    title: "AI Intern",
     company_name: "Regeneron Pharmaceuticals",
     icon: regeneron,
     iconBg: "#f5f7f9",
@@ -91,25 +118,26 @@ export const experiences = [
   },
   {
     title: "LLM Research Assistant",
-    company_name: "Columbia University",
+    company_name: "Columbia University (CRIS Labs)",
     icon: columbia,
     iconBg: "#f5f7f9",
     date: "Sep 2025 - May 2026",
     points: [
-      "Joined a team whose work has produced over 8,000 citations across top journals, including three ’gold standard’ papers in processfault diagnosis and safety, and led projects advancing the most-cited AI paper in chemical engineering in the last 20 years.",
-      "Supported cross-disciplinary research in adaptive systems and AI, working in a lab awarded multiple NSF/doctoral fellowships,recognized by premier engineering societies, and led by faculty newly elected to the National Academy of Engineering in 2025",
+      "Developed production AI pipelines and dynamically loadable MCP skill modules for industrial fault-detection systems, using FastAPI and CI/CD to deploy LLM-powered components across three active engineering workflows",
+      "Designed and delivered LLM components for adaptive fault detection with FastAPI, MongoDB, and OAuth 2.0, expanding the codebase to support over 8K citations in leading engineering journals",
+      "Collaborated within an NSF-funded lab led by a National Academy of Engineering member, shipping tested Python code on a weekly cadence",
     ],
   },
   {
-    title: "Data Analyst",
+    title: "AI / Data Analyst",
     company_name: "Suryaa Chamball Power Limited",
     icon: suryaa,
     iconBg: "#1f8cc0",
     date: "Jan 2025 - Aug 2025",
     points: [
-      "Engineered a data analysis framework, reducing manual processing time by 40% and improving data accuracy by 25%",
-      "Trained ML algorithms using Python and SQL to build predictive models for power loss estimation, increasing accuracy by 15%",
-      "Architected real-time Power BI dashboards, enabling stakeholders to identify anomalies and make data-driven decisions.",
+      "Developed end-to-end predictive ML models (Python, scikit-learn, XGBoost) for real-time power loss estimation across 13+ sensor stations, lifting forecast accuracy by 18% over baseline",
+      "Engineered an automated ETL pipeline eliminating 15+ hours of weekly manual work, cutting processing time by 45% and raising data accuracy by 22% for downstream model training",
+      "Deployed real-time Power BI dashboards integrating 5 live sensor streams, enabling proactive anomaly detection and slashing estimated stakeholder response time by 57%",
     ],
   },
   {
@@ -188,18 +216,57 @@ export const socialLinks = [
 
 export const projects = [
   {
+    iconUrl: mytam,
+    theme: "btn-back-blue",
+    name: "MyTAM",
+    slug: "mytam",
+    videoTitle: "MyTAM",
+    problem:
+      "A professional network quickly grows to thousands of connections and messages, and it becomes hard to know who to reach out to next, or what to say.",
+    highlights: [
+      "Unified 4 earlier apps into 1 codebase with 3 build targets.",
+      "A 23-tool agentic assistant and 7 LLM workflows over 37,000+ LinkedIn connections and 24,000+ messages.",
+      "Contacts are auto-scored 0-100 and outreach is scheduled for you.",
+      "Self-serve onboarding, Stripe subscriptions, and a 14-point security audit.",
+    ],
+    description:
+      "A full-stack AI networking platform unifying 4 prior apps into 1 codebase with 3 build targets. A 23-tool agentic assistant and 7 LLM workflows run over 37,000+ LinkedIn connections and 24,000+ messages, auto-scoring contacts 0-100 and scheduling outreach. Includes self-serve onboarding, Stripe subscriptions, and a 14-point security audit.",
+    techStack: ["React", "TypeScript", "Supabase", "Claude", "Stripe"],
+    link: "https://mytam.app",
+  },
+  {
     iconUrl: data,
     theme: "btn-back-orange",
     name: "CodeScope AI",
+    slug: "codescope-ai",
+    videoTitle: "CodeScope AI",
+    problem:
+      "Reading an unfamiliar codebase is slow, and new developers can spend days just getting oriented before they write a line.",
+    highlights: [
+      "Upload a file and see its language, libraries, size and every function, without running it.",
+      "The structure is drawn as a tree, at >90% structural accuracy across multi-language codebases.",
+      "AWS Bedrock LLMs translate code across 40+ languages and power a real-time Q&A layer.",
+      "Cut code-comprehension time by 60% and average dev onboarding from 5 days to under 2.",
+    ],
     description:
-      "Developed an AI-driven platform that interprets and instantly graphifies multi-language codebases with >90% accuracy. Reduced code-comprehension time by 60% and boosted developer onboarding efficiency by 40%.",
-    techStack: ["AWS Bedrock", "Python", "React", "LLM"],
-    link: "https://github.com/TanmayAgarwal123",
+      "A full-stack AI platform (Amazon x Columbia) that auto-interprets and visualizes multi-language codebases at >90% structural accuracy, cutting code-comprehension time by 60% and average dev onboarding from 5 days to under 2. AWS Bedrock LLMs power cross-language translation across 40+ languages and a real-time Q&A layer.",
+    techStack: ["AWS Bedrock", "Python", "Streamlit", "LLM"],
+    link: "https://github.com/TanmayAgarwal123/CodeScope-AI-Williamsburg",
+    linkLabel: "View Code",
   },
   {
     iconUrl: web,
     theme: "btn-back-yellow",
     name: "3D Portfolio",
+    slug: "3d-portfolio",
+    problem:
+      "Most portfolios look the same. I wanted one that people remember and enjoy exploring, and that still gets them to my work in one click.",
+    highlights: [
+      "An interactive 3D island you can drag or turn with the arrow keys, built with Three.js and React Three Fiber.",
+      "Clickable landmarks on the island jump straight to each page.",
+      "A day and night scene that follows the light and dark theme.",
+      "Page transitions with Framer Motion and a working contact form.",
+    ],
     description:
       "A captivating 3D portfolio with interactive island exploration, built with Three.js and React Three Fiber.",
     techStack: ["React", "Three.js", "Tailwind", "Framer Motion"],
@@ -209,6 +276,14 @@ export const projects = [
     iconUrl: estate,
     theme: "btn-back-black",
     name: "FigPro",
+    slug: "figpro",
+    problem:
+      "Design tools only work for teams when several people can edit the same canvas at the same time.",
+    highlights: [
+      "A working Figma-style design canvas built on Fabric.js.",
+      "Real-time collaboration between users, powered by Liveblocks.",
+      "Built with Next.js and TypeScript.",
+    ],
     description: "Developed a web application, working clone of Figma with real-time collaboration features.",
     techStack: ["Next.js", "TypeScript", "Liveblocks", "Fabric.js"],
     link: "https://figpro101.vercel.app/",
@@ -217,6 +292,14 @@ export const projects = [
     iconUrl: threads,
     theme: "btn-back-green",
     name: "Full Stack Threads Clone",
+    slug: "threads-clone",
+    problem:
+      "I wanted to understand how a modern discussion platform works end to end, from sign-in to threaded replies.",
+    highlights: [
+      "Users can post and reply in threaded conversations.",
+      "Sign-in handled by Clerk, with data stored in MongoDB.",
+      "Built with Next.js and styled with Tailwind.",
+    ],
     description:
       'Created a full-stack replica of the popular discussion platform "Threads," enabling users to post and engage in threaded conversations.',
     techStack: ["Next.js", "MongoDB", "Clerk", "Tailwind"],
@@ -226,19 +309,36 @@ export const projects = [
     iconUrl: snapgram,
     theme: "btn-back-pink",
     name: "SNAPGRAM",
+    slug: "snapgram",
+    problem:
+      "Social feeds feel slow when every like, save and scroll waits on the server.",
+    highlights: [
+      "8+ core features: posts, image uploads, likes, saves, profiles, explore, search and infinite scroll.",
+      "TanStack Query caching and optimistic updates cut redundant API calls by 23%.",
+      "Like and save responses stay under 100 ms.",
+      "A 90+ Lighthouse performance score.",
+    ],
     description:
-      "Built a complete clone of Instagram, allowing users to share photos and connect with friends in a familiar social media environment.",
-    techStack: ["React", "Appwrite", "React Query", "TypeScript"],
-    link: "https://snapgram101.vercel.app/",
+      "A full-stack social platform with 8+ core features (posts, image uploads, likes, saves, profiles, explore, search, infinite scroll). TanStack Query caching and optimistic updates cut redundant API calls by 23% and keep like/save responses under 100 ms, with a 90+ Lighthouse performance score.",
+    techStack: ["React", "TypeScript", "Appwrite", "TanStack Query", "Tailwind"],
+    link: "https://snapgram101.netlify.app",
   },
   {
     iconUrl: pricewise,
     theme: "btn-back-red",
     name: "EnRoute - Shuttle Tracking",
+    slug: "enroute",
+    problem:
+      "Riders cannot see where their shuttle is, and fixed routes waste fuel.",
+    highlights: [
+      "Tracks buses in real time using live GPS data.",
+      "Uses that data to streamline routes and cut fuel use, leading to cost savings.",
+    ],
     description:
       "Used real-time GPS data in a bus tracking project to streamline routes and cut fuel, leading to cost savings.",
     techStack: ["React", "GPS API", "Node.js", "Maps"],
     link: "https://github.com/TanmayAgarwal123/EnRoute",
+    linkLabel: "View Code",
   },
 ];
 
@@ -247,4 +347,89 @@ export const stats = [
   { label: "Languages Supported", value: 13, suffix: "+" },
   { label: "Work Experiences", value: 6, suffix: "+" },
   { label: "Code Accuracy", value: 95, suffix: "%" },
+];
+
+// The small "Now" line on the home page. Edit the text here any time.
+export const nowStatus = {
+  text: "Building Naia at Columbia Build Lab",
+  link: "/about",
+  linkLabel: "Latest paper: LLM agent evaluation",
+};
+
+export const publications = [
+  {
+    title: "Beyond Static Leaderboards: Predictive Validity for the Evaluation of LLM Agents",
+    venue: "arXiv",
+    date: "Jun 2026",
+    summary: "Looks at whether benchmark scores really predict how LLM agents perform, beyond static leaderboards.",
+    link: "https://arxiv.org/abs/2606.19704",
+  },
+  {
+    title: "Internalizing Tool Knowledge in Small Language Models via QLoRA Fine-Tuning",
+    venue: "arXiv",
+    date: "May 2026",
+    summary: "Uses QLoRA fine-tuning to teach small language models how to use tools.",
+    link: "https://arxiv.org/abs/2605.17774",
+  },
+  {
+    title:
+      "Designing Energy-Aware Scheduling and Task Allocation Algorithms for Online Reinforcement Learning Applications in Cloud Environments",
+    venue: "IEEE",
+    date: "Dec 2024",
+    summary: "Energy-aware scheduling and task-allocation algorithms for online reinforcement learning workloads in the cloud.",
+    link: "https://ieeexplore.ieee.org/document/10803910",
+  },
+];
+
+// Videos shown on /videos, grouped by `group`.
+// videoUrl accepts a file in public/videos (e.g. "/videos/name.mp4"), a direct
+// .mp4/.webm link, or a YouTube, Vimeo or Loom link.
+// poster is the still shown before play. Set vertical: true for 9:16 videos.
+// Leave videoUrl empty to show a "coming soon" card.
+export const videoGroups = ["Products I've Built", "Product Videos"];
+
+export const videos = [
+  {
+    group: "Products I've Built",
+    title: "Naia",
+    description:
+      "A money coach that lives inside WhatsApp: voice notes, payslip uploads, and safe answers. Built at Columbia Build Lab, Fall 2026.",
+    videoUrl: "/videos/naia.mp4",
+    poster: "/videos/naia.jpg",
+  },
+  {
+    group: "Products I've Built",
+    title: "MyTAM",
+    description:
+      "AI networking platform: an assistant that knows your network, drafts written from your real history, referrals, and a weekly plan.",
+    videoUrl: "/videos/mytam.mp4",
+    poster: "/videos/mytam.jpg",
+    link: "https://mytam.app",
+    linkLabel: "Visit MyTAM",
+  },
+  {
+    group: "Products I've Built",
+    title: "CodeScope AI",
+    description: "Upload a code file and get its structure, functions, and cross-language translation with AWS Bedrock.",
+    videoUrl: "/videos/codescope-ai.mp4",
+    poster: "/videos/codescope-ai.jpg",
+    link: "https://github.com/TanmayAgarwal123/CodeScope-AI-Williamsburg",
+    linkLabel: "View Code",
+    theme: "btn-back-orange",
+  },
+  {
+    group: "Product Videos",
+    title: "Comu Action Pro",
+    description: "Unboxing and first look at the Comu Action Pro, made in partnership with Comu.",
+    videoUrl: "/videos/comu-action-pro.mp4",
+    poster: "/videos/comu-action-pro.jpg",
+    vertical: true,
+  },
+  {
+    group: "Product Videos",
+    title: "Sony Headphones",
+    description: "A short product film for Sony headphones.",
+    videoUrl: "/videos/sony-headphones.mp4",
+    poster: "/videos/sony-headphones.jpg",
+  },
 ];

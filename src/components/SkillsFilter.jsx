@@ -38,7 +38,13 @@ const SkillsFilter = ({ skills }) => {
             >
               <div className="btn-back rounded-xl" />
               <div className="btn-front rounded-xl flex justify-center items-center">
-                <img src={skill.imageUrl} alt={skill.name} className="w-1/2 h-1/2 object-contain" />
+                {skill.imageUrl ? (
+                  <img src={skill.imageUrl} alt={skill.name} className="w-1/2 h-1/2 object-contain" />
+                ) : (
+                  <span className="px-1 text-[11px] leading-tight font-bold text-center blue-gradient_text">
+                    {skill.label}
+                  </span>
+                )}
               </div>
               <p className="text-xs text-center mt-2 text-slate-500 dark:text-slate-400 font-medium">{skill.name}</p>
             </motion.div>

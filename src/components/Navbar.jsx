@@ -18,6 +18,7 @@ const Navbar = () => {
       <nav className="hidden sm:flex text-lg gap-7 font-medium items-center">
         <NavLink to="/about" className={linkClass}>About</NavLink>
         <NavLink to="/projects" className={linkClass}>Projects</NavLink>
+        <NavLink to="/videos" className={linkClass}>Videos</NavLink>
         <NavLink to="/contact" className={linkClass}>Contact Me</NavLink>
         <ThemeToggle />
       </nav>
@@ -53,6 +54,9 @@ const Navbar = () => {
             </NavLink>
             <NavLink to="/projects" className={linkClass} onClick={() => setMenuOpen(false)}>
               <span className="text-lg font-medium">Projects</span>
+            </NavLink>
+            <NavLink to="/videos" className={linkClass} onClick={() => setMenuOpen(false)}>
+              <span className="text-lg font-medium">Videos</span>
             </NavLink>
             <NavLink to="/contact" className={linkClass} onClick={() => setMenuOpen(false)}>
               <span className="text-lg font-medium">Contact Me</span>

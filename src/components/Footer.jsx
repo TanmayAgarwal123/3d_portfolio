@@ -4,7 +4,7 @@ import { socialLinks } from "../constants";
 
 const Footer = () => {
   return (
-    <footer className='footer font-poppins'>
+    <footer className='footer font-poppins !pb-24'>
       <hr className='border-slate-200 dark:border-slate-700' />
 
       <div className='footer-container'>
