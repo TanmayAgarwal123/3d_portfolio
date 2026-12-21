@@ -349,13 +349,6 @@ export const stats = [
   { label: "Code Accuracy", value: 95, suffix: "%" },
 ];
 
-// The small "Now" line on the home page. Edit the text here any time.
-export const nowStatus = {
-  text: "Building Naia at Columbia Build Lab",
-  link: "/about",
-  linkLabel: "Latest paper: LLM agent evaluation",
-};
-
 export const publications = [
   {
     title: "Beyond Static Leaderboards: Predictive Validity for the Evaluation of LLM Agents",

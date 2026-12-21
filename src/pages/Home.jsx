@@ -1,14 +1,13 @@
 import { useState, Suspense, useEffect, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Stars, useProgress } from '@react-three/drei'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import Island from '../models/Island';
 import Sky from '../models/Sky';
 import Bird from '../models/Bird';
 import Plane from '../models/Plane';
 import HomeInfo from '../components/HomeInfo';
 import useTheme from '../hooks/useTheme';
-import { nowStatus } from '../constants';
 
 import sakura from '../assets/sakura.mp3';
 import { soundoff, soundon } from '../assets/icons';
@@ -124,24 +123,7 @@ const Home = () => {
     <section className='w-full h-screen relative overflow-hidden'>
       <IntroCard visible={!sceneReady} />
 
-      {sceneReady && nowStatus && (
-        <div className='absolute top-[74px] left-0 right-0 z-10 flex justify-center px-4 pointer-events-none'>
-          <p className='pointer-events-auto max-w-full text-center leading-tight rounded-2xl bg-white/85 dark:bg-slate-800/85 backdrop-blur px-4 py-1.5 text-xs sm:text-sm font-poppins text-black-500 dark:text-white shadow-md'>
-            <span className='inline-block w-2 h-2 rounded-full bg-green-500 mr-2 align-middle animate-pulse' aria-hidden='true' />
-            <span className='font-semibold'>Now:</span> {nowStatus.text}
-            {nowStatus.link && (
-              <>
-                {' · '}
-                <Link to={nowStatus.link} className='font-semibold text-blue-600 dark:text-blue-400 hover:underline'>
-                  {nowStatus.linkLabel}
-                </Link>
-              </>
-            )}
-          </p>
-        </div>
-      )}
-
-      <div className='absolute top-32 left-0 right-0 z-10 flex items-center justify-center'>
+      <div className='absolute top-28 left-0 right-0 z-10 flex items-center justify-center'>
         {sceneReady && currentStage && <HomeInfo currentStage={currentStage}/>}
       </div>
       <Canvas
@@ -178,6 +160,13 @@ const Home = () => {
             isRotating={isRotating}
             rotation = {[0,20,0]}
           />
+          {/* Night: a warm spotlight so the plane stays easy to see. */}
+          {isDark && (
+            <>
+              <pointLight position={[planePosition[0] + 1.5, planePosition[1] + 2.5, planePosition[2] + 3]} color="#ffe2b0" intensity={60} distance={14} />
+              <pointLight position={[planePosition[0] - 2, planePosition[1] + 1, planePosition[2] + 2.5]} color="#bcd0ff" intensity={25} distance={12} />
+            </>
+          )}
           <SceneReady onReady={() => setSceneReady(true)} />
         </Suspense>
       </Canvas>
