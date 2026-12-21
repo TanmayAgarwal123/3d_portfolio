@@ -1,8 +1,8 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { download } from '../assets/icons';
 
-const CV_URL = 'https://drive.google.com/file/d/1LTggjRPnJnpH8EYaFqyiP6pavtG97PqD/view?usp=sharing';
-const CV_EMBED = 'https://drive.google.com/file/d/1LTggjRPnJnpH8EYaFqyiP6pavtG97PqD/preview';
+const CV_URL = 'https://drive.google.com/file/d/15qckO1_jgT6SbKNymurhmMyeIlcEgLpR/view?usp=sharing';
+const CV_EMBED = 'https://drive.google.com/file/d/15qckO1_jgT6SbKNymurhmMyeIlcEgLpR/preview';
 
 const CVModal = ({ isOpen, onClose }) => {
   return (

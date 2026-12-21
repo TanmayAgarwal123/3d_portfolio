@@ -231,7 +231,7 @@ None yet. An "Ask my portfolio" assistant is **deferred** (decision #30). The pr
 - `.eslintrc.cjs` and a GitHub Actions check (`.github/workflows/ci.yml`) that runs lint and build.
 
 **New features**
-- Intro card with a still of the island while the 3D scene loads (`IntroCard` in `src/pages/Home.jsx`, image `public/island-still.jpg`).
+- Intro card with a still of the island while the 3D scene loads (markup in `index.html` as `#boot`, driven by `IntroCard` in `src/pages/Home.jsx`, images `public/island-still*.webp`).
 - Link preview image `public/og-image.jpg` (1200x630) and a title per page (`src/components/RouteMeta.jsx`).
 - Sticky Resume / Projects / Email bar (`src/components/StickyBar.jsx`).
 - Clickable landmarks on the island (`landmarks` in `src/models/Island.jsx`).
@@ -242,3 +242,11 @@ None yet. An "Ask my portfolio" assistant is **deferred** (decision #30). The pr
 - Keyboard and screen-reader support for the island (focusable canvas with a label, arrow keys, real buttons for markers and sound).
 
 **Still waiting on account access:** moving `.env` out of the repo and hardening the contact email function (needs Netlify environment variables and the Supabase project).
+
+**Mobile performance pass**
+- The intro card is plain HTML in `index.html`, so it paints before any script loads.
+- The 3D scene lives in `src/components/HomeScene.jsx` and downloads after the intro card is visible.
+- The music file is fetched on the visitor's first click, tap or key press instead of at page load.
+- Google Fonts load without blocking the first paint.
+- `bird.glb` and `plane.glb` were re-compressed (Draco geometry, WebP textures at the same resolution).
+- Phones render the 3D scene at up to 1.5x pixel density instead of 2x.

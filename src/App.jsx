@@ -8,7 +8,7 @@ import RouteMeta from "./components/RouteMeta";
 import StickyBar from "./components/StickyBar";
 
 // Each page is downloaded only when it is opened, so the first load stays small.
-const Home = lazy(() => import("./pages/Home"));
+import Home from "./pages/Home";
 const About = lazy(() => import("./pages/About"));
 const Projects = lazy(() => import("./pages/Projects"));
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));

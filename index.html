@@ -33,13 +33,51 @@
     <!-- Theme Color -->
     <meta name="theme-color" content="#2b77e7" />
     
-    <link rel="preload" as="image" href="/island-still.jpg" />
+    <!-- Fonts load without blocking the first paint -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&amp;family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&amp;family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" /></noscript>
+
+    <link rel="preload" as="image" type="image/webp" href="/island-still.webp" imagesrcset="/island-still-800.webp 800w, /island-still.webp 1600w" imagesizes="100vw" fetchpriority="high" />
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://tanmayresume.com/" />
+    <style>
+      /* Intro card painted before the app loads (matches IntroCard in Home.jsx). */
+      #boot{position:absolute;top:0;left:0;z-index:5;transition:opacity .7s;width:100%;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:Poppins,system-ui,sans-serif}
+      #boot[hidden]{display:none}
+      #boot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .boot-veil{position:absolute;inset:0;background:rgba(255,255,255,.3);backdrop-filter:blur(2px)}
+      .boot-card{position:relative;margin:0 20px;max-width:32rem;width:100%;box-sizing:border-box;border-radius:1rem;background:rgba(255,255,255,.9);box-shadow:0 25px 50px -12px rgba(0,0,0,.25);padding:2rem;text-align:center}
+      .boot-card p{margin:0}
+      .boot-kicker{font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:#2b77e7}
+      .boot-name{margin-top:.5rem!important;font-size:1.875rem;line-height:2.25rem;font-weight:600;color:#1d2235}
+      .boot-name span{background:linear-gradient(90deg,#00c6ff,#0072ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .boot-text{margin-top:.75rem!important;color:#475569;line-height:1.5}
+      .boot-bar{margin-top:1.5rem;height:.5rem;border-radius:9999px;background:#e2e8f0}
+      .boot-bar{overflow:hidden}.boot-fill{height:100%;width:0;border-radius:9999px;background:linear-gradient(90deg,#00c6ff,#0072ff);transition:width .3s}
+      #boot.boot-done{opacity:0;pointer-events:none}
+      .dark .boot-veil{background:rgba(15,23,42,.6)}.dark .boot-card{background:rgba(30,41,59,.9)}.dark .boot-name{color:#fff}.dark .boot-text{color:#cbd5e1}.dark .boot-bar{background:#334155}
+      .boot-note{margin-top:.5rem!important;font-size:.875rem;color:#64748b}
+      @media(min-width:640px){.boot-name{font-size:2.25rem;line-height:2.5rem}}
+    </style>
   </head>
   <body>
+    <div id="boot" hidden>
+      <img src="/island-still.webp" srcset="/island-still-800.webp 800w, /island-still.webp 1600w" sizes="100vw" alt="" fetchpriority="high" />
+      <div class="boot-veil"></div>
+      <div class="boot-card">
+        <p class="boot-kicker">Welcome</p>
+        <p class="boot-name">Tanmay <span>Agarwal</span></p>
+        <p class="boot-text">Software Engineer and AI/ML builder. I ship full-stack products and research on LLM agents.</p>
+        <div class="boot-bar" role="progressbar" aria-label="Loading the 3D island" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="boot-fill"></div></div>
+        <p class="boot-note">Loading the island… 0%</p>
+      </div>
+    </div>
     <div id="root"></div>
+    <script>
+      // Show the intro card straight from the HTML on the home page, before any script loads.
+      if (location.pathname === "/") document.getElementById("boot").hidden = false;
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
