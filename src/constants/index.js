@@ -339,8 +339,9 @@ export const videos = [
   {
     group: "Products I've Built",
     title: "CodeScope AI",
-    description: "Upload a codebase and get structure, logic flow, and cross-language translation.",
-    videoUrl: "",
+    description: "Upload a code file and get its structure, functions, and cross-language translation with AWS Bedrock.",
+    videoUrl: "/videos/codescope-ai.mp4",
+    poster: "/videos/codescope-ai.jpg",
     link: "https://github.com/TanmayAgarwal123/CodeScope-AI-Williamsburg",
     linkLabel: "View Code",
     theme: "btn-back-orange",
