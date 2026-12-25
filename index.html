@@ -33,9 +33,16 @@
     <!-- Theme Color -->
     <meta name="theme-color" content="#2b77e7" />
     
-    <!-- Fonts load without blocking the first paint -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&amp;family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&amp;family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" /></noscript>
+    <!-- Fonts load without blocking the first paint. Added by script so the
+         build's link checker does not depend on Google's servers responding. -->
+    <script>
+      (function () {
+        var fonts = document.createElement('link');
+        fonts.rel = 'stylesheet';
+        fonts.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&display=swap';
+        document.head.appendChild(fonts);
+      })();
+    </script>
 
     <link rel="preload" as="image" type="image/webp" href="/island-still.webp" imagesrcset="/island-still-800.webp 800w, /island-still.webp 1600w" imagesizes="100vw" fetchpriority="high" />
 
