@@ -104,6 +104,7 @@ const handler = async (req: Request): Promise<Response> => {
     const sanitize = (str: string) => str.replace(/[<>]/g, '');
     const sanitizedName = sanitize(name.trim());
     const sanitizedMessage = sanitize(message.trim());
+    const sanitizedEmail = sanitize(email.trim());
 
     // Store submission in database as backup
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
@@ -137,7 +138,7 @@ const handler = async (req: Request): Promise<Response> => {
         html: `
           <h1>New Contact Form Submission</h1>
           <p><strong>Name:</strong> ${sanitizedName}</p>
-          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Email:</strong> ${sanitizedEmail}</p>
           <h2>Message:</h2>
           <p>${sanitizedMessage.replace(/\n/g, '<br>')}</p>
         `,
@@ -149,19 +150,10 @@ const handler = async (req: Request): Promise<Response> => {
 
     if (!response.ok) {
       console.error("Resend API error:", data);
+      // Details stay in the function logs; visitors only get a generic message.
       return new Response(
-        JSON.stringify({
-          success: false,
-          error:
-            data?.message
-              ? `Resend API error: ${data.message}`
-              : `Resend API error: ${JSON.stringify(data)}`,
-          data,
-        }),
-        {
-          status: response.status,
-          headers: { "Content-Type": "application/json", ...corsHeaders },
-        }
+        JSON.stringify({ success: false, error: "The message could not be sent. Please try again later." }),
+        { status: 502, headers: { "Content-Type": "application/json", ...corsHeaders } }
       );
     }
 
@@ -173,9 +165,8 @@ const handler = async (req: Request): Promise<Response> => {
     });
   } catch (error: unknown) {
     console.error("Error in send-contact-email function:", error);
-    const errorMessage = error instanceof Error ? error.message : "Unknown error";
     return new Response(
-      JSON.stringify({ success: false, error: errorMessage }),
+      JSON.stringify({ success: false, error: "The message could not be sent. Please try again later." }),
       { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
     );
   }

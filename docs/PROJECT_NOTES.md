@@ -241,7 +241,7 @@ None yet. An "Ask my portfolio" assistant is **deferred** (decision #30). The pr
 - Publication cards with a one-line summary and a "Read paper" button.
 - Keyboard and screen-reader support for the island (focusable canvas with a label, arrow keys, real buttons for markers and sound).
 
-**Still waiting on account access:** moving `.env` out of the repo and hardening the contact email function (needs Netlify environment variables and the Supabase project).
+
 
 **Mobile performance pass**
 - The intro card is plain HTML in `index.html`, so it paints before any script loads.
@@ -250,3 +250,11 @@ None yet. An "Ask my portfolio" assistant is **deferred** (decision #30). The pr
 - Google Fonts load without blocking the first paint.
 - `bird.glb` and `plane.glb` were re-compressed (Draco geometry, WebP textures at the same resolution).
 - Phones render the 3D scene at up to 1.5x pixel density instead of 2x.
+
+## Security pass: keys and the contact form (25 Dec 2026)
+
+- `.env` is no longer tracked by git and is listed in `.gitignore`; `.env.example` shows which values are needed. Netlify supplies the three public `VITE_SUPABASE_*` values at build time.
+- Two Resend keys were committed to this public repo on 10 Feb 2026. Both were checked against Resend on 25 Dec 2026 and are revoked, so they can no longer be used. They remain visible in old commits, which is harmless now.
+- The only other key in the history is the Supabase "anon" key, which is public by design.
+- The contact form failed because the email function was still using a revoked Resend key. It needs a new key stored as the `RESEND_API_KEY` secret of the Supabase function, never in the repo.
+- The email function no longer returns the email provider's error details to visitors, and it escapes the sender's address before putting it in the email.

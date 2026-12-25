@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 .netlify
+
+# Secrets and local settings: never commit these
+.env
+.env.*
+!.env.example
