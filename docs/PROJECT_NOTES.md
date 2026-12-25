@@ -266,3 +266,5 @@ The Supabase project the form used turned out to belong to an account the owner 
 - `netlify/functions/send-contact-email.mjs` validates the message and sends it through Resend.
 - Netlify needs two environment variables: `RESEND_API_KEY` (marked secret) and `CONTACT_TO_EMAIL`.
 - The Supabase client, the old Supabase function and the `@supabase/supabase-js` package were removed, so earlier sections of these notes that describe Supabase are history. Messages are no longer copied to a database; they only arrive by email.
+- The page's canonical and share addresses use `https://www.tanmayresume.com/`, the site's primary address.
+- Netlify runs three add-ons on every build (link checker, sitemap, Lighthouse). The link checker fails a deploy when a link in `index.html` does not load, so external links in the page head should be kept to a minimum.
