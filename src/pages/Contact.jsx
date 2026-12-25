@@ -1,6 +1,5 @@
 import React, { Suspense, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { supabase } from '@/integrations/supabase/client';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import Fox from '../models/Fox';
@@ -94,10 +93,12 @@ const Contact = () => {
     setCurrentAnimation('hit');
 
     try {
-      const { data, error } = await supabase.functions.invoke('send-contact-email', {
-        body: { name: form.name.trim(), email: form.email.trim(), message: form.message.trim() },
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: form.name.trim(), email: form.email.trim(), message: form.message.trim() }),
       });
-      if (error) throw error;
+      if (!response.ok) throw new Error(`Contact request failed: ${response.status}`);
 
       setShowSuccess(true);
       showAlert({ type: 'success', text: 'Message sent successfully!' });

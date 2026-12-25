@@ -257,3 +257,12 @@ None yet. An "Ask my portfolio" assistant is **deferred** (decision #30). The pr
 - The only other key in the history is the Supabase "anon" key, which is public by design.
 - The contact form failed because the email function was still using a revoked Resend key. It needs a new key stored as the `RESEND_API_KEY` secret of the Supabase function (Supabase dashboard > Edge Functions > Secrets), never in the repo.
 - The email function no longer returns the email provider's error details to visitors, and it escapes the sender's address before putting it in the email.
+
+## Contact form moved to Netlify (25 Dec 2026)
+
+The Supabase project the form used turned out to belong to an account the owner cannot open, so its email key could not be replaced. The form now runs entirely on Netlify:
+
+- `src/pages/Contact.jsx` posts to `/api/contact`.
+- `netlify/functions/send-contact-email.mjs` validates the message and sends it through Resend.
+- Netlify needs two environment variables: `RESEND_API_KEY` (marked secret) and `CONTACT_TO_EMAIL`.
+- The Supabase client, the old Supabase function and the `@supabase/supabase-js` package were removed, so earlier sections of these notes that describe Supabase are history. Messages are no longer copied to a database; they only arrive by email.
