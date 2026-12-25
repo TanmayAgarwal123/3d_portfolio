@@ -21,7 +21,6 @@ This file records how the portfolio is built, what a full audit found, how AI wa
 | Email | **Resend** API | Delivers contact messages to the owner's inbox. |
 | Hosting | **Netlify**, project `tanmay3dportfolio` | Serves www.tanmayresume.com. |
 | External data | GitHub REST API, Google Drive | "Recent GitHub Activity" and the CV preview. |
-| Origin | `lovable-tagger` dependency, auto-generated Supabase client | The contact form and Supabase integration were added with **Lovable** (Feb 2026). |
 
 ---
 
@@ -151,7 +150,7 @@ Claude Code ran in a cloud container with access to this repo. It:
 ### 5.3 Connectors
 - **GitHub:** the repo is public, with 1 fork.
 - **Netlify:** `tanmay3dportfolio` serves the domain.
-- **Supabase:** the project the site uses, `fmgbumhdrgitaujjcrmu`, is not in the owner's connected Supabase account. It was probably created through Lovable.
+- **Supabase:** the project the site uses, `fmgbumhdrgitaujjcrmu`, is a Supabase project. The email key lives there as the `RESEND_API_KEY` edge function secret.
 
 ### 5.4 The multi-model review
 Twelve agents reviewed the plan in three tiers, using four Claude models. Each agent had its own context and the same read-only brief, and wrote a markdown review that was passed up a tier.
@@ -256,5 +255,5 @@ None yet. An "Ask my portfolio" assistant is **deferred** (decision #30). The pr
 - `.env` is no longer tracked by git and is listed in `.gitignore`; `.env.example` shows which values are needed. Netlify supplies the three public `VITE_SUPABASE_*` values at build time.
 - Two Resend keys were committed to this public repo on 10 Feb 2026. Both were checked against Resend on 25 Dec 2026 and are revoked, so they can no longer be used. They remain visible in old commits, which is harmless now.
 - The only other key in the history is the Supabase "anon" key, which is public by design.
-- The contact form failed because the email function was still using a revoked Resend key. It needs a new key stored as the `RESEND_API_KEY` secret of the Supabase function, never in the repo.
+- The contact form failed because the email function was still using a revoked Resend key. It needs a new key stored as the `RESEND_API_KEY` secret of the Supabase function (Supabase dashboard > Edge Functions > Secrets), never in the repo.
 - The email function no longer returns the email provider's error details to visitors, and it escapes the sender's address before putting it in the email.
