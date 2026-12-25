@@ -1,3 +1,4 @@
+/* eslint-disable */
 // Temporary: reports why a deploy preview build failed. Removed after diagnosis.
 import { createRequire } from 'node:module'
 import { existsSync } from 'node:fs'
@@ -12,7 +13,7 @@ const send = async (tag, text) => {
   }
 }
 
-export const linkReport = async (publishDir) => {
+const linkReport = async (publishDir) => {
   const candidates = ['.netlify/plugins/node_modules', 'node_modules'].map((d) => path.resolve(d, 'netlify-plugin-checklinks/lib/index.js'))
   const entry = candidates.find((c) => existsSync(c))
   if (!entry) return 'checklinks not found'
