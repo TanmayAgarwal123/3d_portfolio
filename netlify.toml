@@ -6,3 +6,7 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# Temporary diagnostic, deploy previews only
+[[context.deploy-preview.plugins]]
+package = "./tools/diag-plugin"
