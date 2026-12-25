@@ -14,7 +14,7 @@
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://tanmayresume.com/" />
+    <meta property="og:url" content="https://www.tanmayresume.com/" />
     <meta property="og:title" content="Tanmay Agarwal | Software Engineer Portfolio" />
     <meta property="og:description" content="Hi, I'm Tanmay Agarwal, a Software Engineer based in the USA. Explore my projects, skills, and experience in web development, React, and more." />
     <meta property="og:image" content="https://www.tanmayresume.com/og-image.jpg" />
@@ -25,7 +25,7 @@
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://tanmayresume.com/" />
+    <meta name="twitter:url" content="https://www.tanmayresume.com/" />
     <meta name="twitter:title" content="Tanmay Agarwal | Software Engineer Portfolio" />
     <meta name="twitter:description" content="Hi, I'm Tanmay Agarwal, a Software Engineer based in the USA. Explore my projects, skills, and experience in web development, React, and more." />
     <meta name="twitter:image" content="https://www.tanmayresume.com/og-image.jpg" />
@@ -33,14 +33,21 @@
     <!-- Theme Color -->
     <meta name="theme-color" content="#2b77e7" />
     
-    <!-- Fonts load without blocking the first paint -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&amp;family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&amp;family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" /></noscript>
+    <!-- Fonts load without blocking the first paint. Added by script so the
+         build's link checker does not depend on Google's servers responding. -->
+    <script>
+      (function () {
+        var fonts = document.createElement('link');
+        fonts.rel = 'stylesheet';
+        fonts.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&display=swap';
+        document.head.appendChild(fonts);
+      })();
+    </script>
 
     <link rel="preload" as="image" type="image/webp" href="/island-still.webp" imagesrcset="/island-still-800.webp 800w, /island-still.webp 1600w" imagesizes="100vw" fetchpriority="high" />
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://tanmayresume.com/" />
+    <link rel="canonical" href="https://www.tanmayresume.com/" />
     <style>
       /* Intro card painted before the app loads (matches IntroCard in Home.jsx). */
       #boot{position:absolute;top:0;left:0;z-index:5;transition:opacity .7s;width:100%;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:Poppins,system-ui,sans-serif}

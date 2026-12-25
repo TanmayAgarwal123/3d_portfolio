@@ -21,7 +21,6 @@ This file records how the portfolio is built, what a full audit found, how AI wa
 | Email | **Resend** API | Delivers contact messages to the owner's inbox. |
 | Hosting | **Netlify**, project `tanmay3dportfolio` | Serves www.tanmayresume.com. |
 | External data | GitHub REST API, Google Drive | "Recent GitHub Activity" and the CV preview. |
-| Origin | `lovable-tagger` dependency, auto-generated Supabase client | The contact form and Supabase integration were added with **Lovable** (Feb 2026). |
 
 ---
 
@@ -151,7 +150,7 @@ Claude Code ran in a cloud container with access to this repo. It:
 ### 5.3 Connectors
 - **GitHub:** the repo is public, with 1 fork.
 - **Netlify:** `tanmay3dportfolio` serves the domain.
-- **Supabase:** the project the site uses, `fmgbumhdrgitaujjcrmu`, is not in the owner's connected Supabase account. It was probably created through Lovable.
+- **Supabase:** the project the site uses, `fmgbumhdrgitaujjcrmu`, is a Supabase project. The email key lives there as the `RESEND_API_KEY` edge function secret.
 
 ### 5.4 The multi-model review
 Twelve agents reviewed the plan in three tiers, using four Claude models. Each agent had its own context and the same read-only brief, and wrote a markdown review that was passed up a tier.
@@ -241,7 +240,7 @@ None yet. An "Ask my portfolio" assistant is **deferred** (decision #30). The pr
 - Publication cards with a one-line summary and a "Read paper" button.
 - Keyboard and screen-reader support for the island (focusable canvas with a label, arrow keys, real buttons for markers and sound).
 
-**Still waiting on account access:** moving `.env` out of the repo and hardening the contact email function (needs Netlify environment variables and the Supabase project).
+
 
 **Mobile performance pass**
 - The intro card is plain HTML in `index.html`, so it paints before any script loads.
@@ -250,3 +249,22 @@ None yet. An "Ask my portfolio" assistant is **deferred** (decision #30). The pr
 - Google Fonts load without blocking the first paint.
 - `bird.glb` and `plane.glb` were re-compressed (Draco geometry, WebP textures at the same resolution).
 - Phones render the 3D scene at up to 1.5x pixel density instead of 2x.
+
+## Security pass: keys and the contact form (25 Dec 2026)
+
+- `.env` is no longer tracked by git and is listed in `.gitignore`; `.env.example` shows which values are needed. Netlify supplies the three public `VITE_SUPABASE_*` values at build time.
+- Two Resend keys were committed to this public repo on 10 Feb 2026. Both were checked against Resend on 25 Dec 2026 and are revoked, so they can no longer be used. They remain visible in old commits, which is harmless now.
+- The only other key in the history is the Supabase "anon" key, which is public by design.
+- The contact form failed because the email function was still using a revoked Resend key. It needs a new key stored as the `RESEND_API_KEY` secret of the Supabase function (Supabase dashboard > Edge Functions > Secrets), never in the repo.
+- The email function no longer returns the email provider's error details to visitors, and it escapes the sender's address before putting it in the email.
+
+## Contact form moved to Netlify (25 Dec 2026)
+
+The Supabase project the form used turned out to belong to an account the owner cannot open, so its email key could not be replaced. The form now runs entirely on Netlify:
+
+- `src/pages/Contact.jsx` posts to `/api/contact`.
+- `netlify/functions/send-contact-email.mjs` validates the message and sends it through Resend.
+- Netlify needs two environment variables: `RESEND_API_KEY` (marked secret) and `CONTACT_TO_EMAIL`.
+- The Supabase client, the old Supabase function and the `@supabase/supabase-js` package were removed, so earlier sections of these notes that describe Supabase are history. Messages are no longer copied to a database; they only arrive by email.
+- The page's canonical and share addresses use `https://www.tanmayresume.com/`, the site's primary address.
+- Netlify runs three add-ons on every build (link checker, sitemap, Lighthouse). The link checker fails a deploy when a link in `index.html` does not load, so external links in the page head should be kept to a minimum.
