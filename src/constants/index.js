@@ -41,6 +41,7 @@ import {
   regeneron,
   mytam,
   naia,
+  ava,
 } from "../assets/icons";
 
 export const skillCategories = ["All", "Languages", "AI / ML", "Frontend", "Backend", "Tools", "Soft Skills"];
@@ -255,6 +256,25 @@ export const projects = [
     linkLabel: "View Code",
   },
   {
+    iconUrl: ava,
+    theme: "btn-back-green",
+    name: "Ava - Voice AI Agent",
+    slug: "ava-voice-agent",
+    problem:
+      "Outbound sales calls are tightly regulated, and an AI caller that dials the wrong person at the wrong time is a legal problem before it is a product.",
+    highlights: [
+      "An outbound voice agent that qualifies solar leads and books site surveys over a self-hosted Pipecat pipeline.",
+      "Every dial must pass a fail-closed compliance gate: consent, do-not-call, state calling hours, and an attempt cap.",
+      "A hash-chained audit log records each decision so the call history cannot be quietly edited.",
+      "Backed by an automated test suite and a fuzzed invariant test harness that runs in CI.",
+    ],
+    description:
+      "An outbound voice AI agent that qualifies solar leads and books site surveys over a self-hosted Pipecat pipeline (Deepgram, Claude, Cartesia, Twilio). Every dial must pass a fail-closed compliance gate (consent, do-not-call, state calling hours, attempt cap), with a hash-chained audit log and a fuzzed invariant test harness.",
+    techStack: ["Python", "FastAPI", "Pipecat", "Claude", "Deepgram", "Twilio"],
+    link: "https://ava-voice-agent.netlify.app",
+    linkLabel: "Live Demo",
+  },
+  {
     iconUrl: web,
     theme: "btn-back-yellow",
     name: "3D Portfolio",
@@ -417,11 +437,13 @@ export const videos = [
     videoUrl: "/videos/comu-action-pro.mp4",
     poster: "/videos/comu-action-pro.jpg",
     vertical: true,
+    link: "https://store.comu.com/products/comu-action-pro",
+    linkLabel: "Visit Comu",
   },
   {
     group: "Product Videos",
     title: "Sony Headphones",
-    description: "A short product film for Sony headphones.",
+    description: "A short product film for Sony headphones. A self-made concept piece, not commissioned by Sony.",
     videoUrl: "/videos/sony-headphones.mp4",
     poster: "/videos/sony-headphones.jpg",
   },

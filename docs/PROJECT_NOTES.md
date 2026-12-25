@@ -268,3 +268,9 @@ The Supabase project the form used turned out to belong to an account the owner 
 - The Supabase client, the old Supabase function and the `@supabase/supabase-js` package were removed, so earlier sections of these notes that describe Supabase are history. Messages are no longer copied to a database; they only arrive by email.
 - The page's canonical and share addresses use `https://www.tanmayresume.com/`, the site's primary address.
 - Netlify runs three add-ons on every build (link checker, sitemap, Lighthouse). The link checker fails a deploy when a link in `index.html` does not load, so external links in the page head should be kept to a minimum.
+
+## Content update (25 Dec 2026)
+
+- Projects: added "Ava - Voice AI Agent" (repo `multiple-api-agent`), described only with what the code shows. It has not been run on live calls, so the card makes no production claims.
+- Videos: the Comu card links to Comu's product page; the Sony card says it is a self-made concept piece.
+- Brand videos: Comu asked to review each video before it goes live, and Ecogear content is a gifted collaboration that must be disclosed as gifted. Check with the brand before adding a new brand video.

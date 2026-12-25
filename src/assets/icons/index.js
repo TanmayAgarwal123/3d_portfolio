@@ -44,6 +44,7 @@ import suryaa from './scpl.png'
 import regeneron from './regeneron.svg'
 import mytam from './mytam.svg'
 import naia from './naia.svg'
+import ava from './ava.svg'
 
 export {
     download,
@@ -91,5 +92,6 @@ export {
     suryaa,
     regeneron,
     mytam,
-    naia
+    naia,
+    ava
 }
